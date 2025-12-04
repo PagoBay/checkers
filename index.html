@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cyber Shooter 3D - FPS Game</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Courier New', monospace;
+            background: #000;
+            overflow: hidden;
+            color: #0f0;
+        }
+
+        #gameContainer {
+            position: relative;
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        #gameCanvas {
+            border: 2px solid #0f0;
+            cursor: none;
+            background: #000;
+        }
+
+        #ui {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            color: #0f0;
+            font-size: 18px;
+            text-shadow: 0 0 10px #0f0;
+            z-index: 10;
+            pointer-events: none;
+        }
+
+        #crosshair {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 20px;
+            height: 20px;
+            pointer-events: none;
+            z-index: 5;
+        }
+
+        #crosshair::before,
+        #crosshair::after {
+            content: '';
+            position: absolute;
+            background: #ff0000;
+            box-shadow: 0 0 5px #ff0000;
+        }
+
+        #crosshair::before {
+            width: 2px;
+            height: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        #crosshair::after {
+            height: 2px;
+            width: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+
+        #startScreen {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 100;
+        }
+
+        #startScreen h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+            text-shadow: 0 0 20px #0f0;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.6; }
+        }
+
+        #startScreen button {
+            padding: 15px 40px;
+            font-size: 24px;
+            font-family: 'Courier New', monospace;
+            background: #0f0;
+            color: #000;
+            border: none;
+            cursor: pointer;
+            margin: 10px;
+            transition: all 0.3s;
+        }
+
+        #startScreen button:hover {
+            background: #0ff;
+            box-shadow: 0 0 20px #0ff;
+            transform: scale(1.1);
+        }
+
+        #instructions {
+            margin-top: 30px;
+            text-align: center;
+            max-width: 600px;
+            line-height: 1.8;
+        }
+
+        #gameOver {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+            display: none;
+            z-index: 50;
+            background: rgba(0, 0, 0, 0.9);
+            padding: 40px;
+            border: 2px solid #f00;
+            box-shadow: 0 0 30px #f00;
+        }
+
+        #gameOver h2 {
+            font-size: 36px;
+            color: #f00;
+            margin-bottom: 20px;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+    </style>
+</head>
+<body>
+    <div id="gameContainer">
+        <canvas id="gameCanvas"></canvas>
+
+        <div id="ui">
+            <div>HEALTH: <span id="health">100</span></div>
+            <div>AMMO: <span id="ammo">30</span></div>
+            <div>SCORE: <span id="score">0</span></div>
+            <div>ENEMIES: <span id="enemies">0</span></div>
+            <div style="margin-top: 10px; font-size: 12px;">WASD: Move | Mouse: Look | Click: Shoot | R: Reload</div>
+        </div>
+
+        <div id="crosshair"></div>
+
+        <div id="startScreen">
+            <h1>CYBER SHOOTER 3D</h1>
+            <button id="startButton">START GAME</button>
+            <div id="instructions">
+                <p><strong>MISSION:</strong> Eliminate all hostile targets!</p>
+                <p><strong>CONTROLS:</strong></p>
+                <p>W/A/S/D - Move | Mouse - Look Around | Left Click - Shoot | R - Reload</p>
+                <p>Survive and rack up the highest score!</p>
+            </div>
+        </div>
+
+        <div id="gameOver">
+            <h2>MISSION FAILED</h2>
+            <p>Final Score: <span id="finalScore">0</span></p>
+            <button id="restartButton" onclick="location.reload()">RESTART</button>
+        </div>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>
